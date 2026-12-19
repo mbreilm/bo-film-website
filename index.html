@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BO-Film Consulting · Dr.-Ing. Jürgen Breil · Film stretching expertise</title>
+<meta name="description" content="Consulting, coaching, R&amp;D support and lectures for the film stretching industry: BOPP, BOPET, BOPA, technical and packaging films, battery separator films. Dr.-Ing. Jürgen Breil, Siegsdorf, Germany.">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Self-hosted fonts: no request to Google, so no GDPR exposure. */
+@font-face { font-family: 'Inter'; src: url(assets/fonts/inter-var.woff2) format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url(assets/fonts/instrument-serif-italic.woff2) format('woff2'); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url(assets/fonts/jetbrains-mono-var.woff2) format('woff2'); font-weight: 400 500; font-display: swap; }
+
+:root {
+  --paper: #efe9df;
+  --paper-2: #e5ded1;
+  --paper-3: #dcd4c5;
+  --ink: #14161a;
+  --ink-dim: #5f5b54;
+  --line: rgba(20, 22, 26, 0.12);
+  --night: #0a0c11;
+  --night-2: #12151c;
+  --night-line: rgba(235, 238, 244, 0.12);
+  --on-night: #eceef3;
+  --on-night-dim: #8f97a6;
+  --accent: #2448d8;
+  --accent-soft: #8fa6ff;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad: clamp(20px, 5vw, 72px);
+  --sans: 'Inter', system-ui, sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+html, body { background: var(--paper); color: var(--ink); }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; font-family: var(--sans); font-size: 17px; line-height: 1.55; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+*, *::before, *::after { box-sizing: border-box; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+.mono { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-dim); }
+.eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.night .eyebrow { color: var(--on-night-dim); }
+.night .eyebrow::before { background: var(--accent-soft); }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font: 500 0.95rem/1 var(--sans); text-decoration: none; border: 0; cursor: pointer; transition: background 200ms var(--ease), color 200ms var(--ease), box-shadow 200ms var(--ease); }
+.btn--accent { background: var(--accent); color: #fff; }
+.btn--accent:hover { background: #1b3bbb; }
+.btn--line { box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); background: transparent; }
+.btn--line:hover { box-shadow: inset 0 0 0 1px rgba(20,22,26,0.4); }
+.night .btn--line { color: var(--on-night); box-shadow: inset 0 0 0 1px var(--night-line); }
+.btn .arr { transition: transform 200ms var(--ease); }
+.btn:hover .arr { transform: translateX(3px); }
+
+h2.title { margin: 16px 0 0; font-size: clamp(38px, 5vw, 64px); font-weight: 500; line-height: 1.02; letter-spacing: -0.035em; }
+
+/* ---------- nav ---------- */
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px var(--pad); transition: background 300ms var(--ease), color 300ms var(--ease), box-shadow 300ms var(--ease); }
+.nav[data-theme="paper"] { background: rgba(239, 233, 223, 0.86); box-shadow: 0 1px 0 var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.nav[data-theme="night"] { background: rgba(10, 12, 17, 0.82); color: var(--on-night); box-shadow: 0 1px 0 var(--night-line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; font-weight: 650; letter-spacing: -0.02em; font-size: 1.05rem; }
+.brand .serif { font-size: 1.2rem; opacity: 0.8; }
+.nav ul { display: flex; gap: clamp(14px, 2vw, 28px); list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+.nav ul a { text-decoration: none; opacity: 0.8; }
+.nav ul a:hover { opacity: 1; }
+.nav .btn { padding: 11px 18px; font-size: 0.88rem; }
+@media (max-width: 900px) { .nav ul { display: none; } }
+
+/* ---------- hero: the frame opens ---------- */
+.hero { position: relative; height: 560svh; }
+.hero__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.hero__copy { position: absolute; left: 0; right: 0; top: clamp(92px, 15svh, 150px); padding: 0 var(--pad); text-align: center; z-index: 2; }
+.hero__copy h1 { margin: 18px auto 0; max-width: 15em; font-size: clamp(40px, 6.4vw, 96px); font-weight: 500; line-height: 0.98; letter-spacing: -0.04em; }
+.hero__frame { position: absolute; left: 50%; bottom: 5svh; transform: translateX(-50%); width: min(80vw, calc(42svh * 1.9)); aspect-ratio: 1.9; visibility: hidden; }
+.hero__media { position: absolute; inset: 0; z-index: 1; overflow: hidden; clip-path: inset(50% 50% 50% 50% round 28px); background: var(--paper-3); }
+.hero__media canvas { display: block; width: 100%; height: 100%; transform-origin: 50% 50%; }
+.beat { position: absolute; left: var(--pad); bottom: clamp(24px, 6svh, 56px); z-index: 3; max-width: min(440px, calc(100vw - 2 * var(--pad))); padding: 20px 24px 22px; background: var(--paper); border-radius: 22px; box-shadow: 0 10px 30px rgba(10, 12, 17, 0.16); pointer-events: none; }
+.beat .mono { color: var(--accent); }
+.beat b { display: block; margin-top: 8px; font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.04; }
+.beat p { margin-top: 8px; color: var(--ink-dim); font-size: 0.95rem; line-height: 1.45; }
+.js .beat { opacity: 0; }
+.chips { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(24px, 6svh, 56px); z-index: 3; display: flex; flex-wrap: wrap; gap: 12px; pointer-events: none; }
+.chip { padding: 16px 20px 15px; background: var(--paper); border-radius: 18px; min-width: 190px; box-shadow: 0 10px 30px rgba(10, 12, 17, 0.16); }
+.chip b { display: block; font-size: clamp(24px, 2.2vw, 32px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.chip span { color: var(--ink-dim); font-size: 0.88rem; }
+.js .chip { opacity: 0; }
+.hero__credit { position: absolute; right: var(--pad); top: 84px; z-index: 3; color: #fff; opacity: 0; text-shadow: 0 1px 8px rgba(0,0,0,0.4); }
+@media (max-width: 700px) {
+  .hero__frame { width: 88vw; aspect-ratio: 0.9; bottom: 4svh; }
+  .chip { min-width: 0; flex: 1 1 40%; padding: 12px 14px; }
+  .chip:nth-child(3) { display: none; }
+}
+
+/* ---------- intro statement ---------- */
+.wrap { padding: clamp(96px, 13vw, 180px) var(--pad); }
+.statement { max-width: 1100px; }
+.statement p.big { margin: 20px 0 36px; font-size: clamp(26px, 3.2vw, 46px); line-height: 1.16; letter-spacing: -0.03em; font-weight: 400; }
+.statement p.big .dim { color: var(--ink-dim); }
+.statement .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- services reel ---------- */
+.reel-stage { position: relative; height: 380svh; }
+.reel { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+.reel__intro { flex: none; width: 34vw; padding-left: var(--pad); padding-right: 2.5rem; position: relative; z-index: 2; align-self: stretch; display: flex; flex-direction: column; justify-content: center; background: var(--paper); }
+.reel__intro::after { content: ''; position: absolute; top: 0; bottom: 0; left: 100%; width: 72px; background: linear-gradient(90deg, var(--paper), rgba(239,233,223,0)); pointer-events: none; }
+.reel__intro p { color: var(--ink-dim); margin: 18px 0 26px; max-width: 26em; }
+.reel__count { color: var(--ink-dim); display: flex; align-items: center; gap: 14px; }
+.reel__count .now { color: var(--ink); }
+.bar { display: inline-block; position: relative; width: 8rem; height: 1px; background: var(--line); }
+.bar > span { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.reel__track { display: flex; gap: 1.75rem; will-change: transform; list-style: none; margin: 0; padding: 0 0 0 1rem; }
+.reel__card { flex: none; width: clamp(17rem, 25vw, 24rem); transform-origin: bottom; }
+.reel__card figure { margin: 0; }
+.reel__frame { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; background: var(--paper-3); }
+.reel__frame img { width: 100%; height: 100%; object-fit: cover; object-position: inherit; will-change: transform; transform: scale(1.15); }
+.reel__card figcaption { padding-top: 16px; }
+.reel__card h3 { margin: 6px 0 6px; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.025em; }
+.reel__card p { margin: 0; color: var(--ink-dim); font-size: 0.95rem; }
+@media (max-width: 767px) {
+  .reel-stage { height: 420svh; }
+  .reel { flex-direction: column; align-items: stretch; justify-content: center; }
+  .reel__intro { width: auto; padding: 0 var(--pad); align-self: auto; background: none; }
+  .reel__intro::after { display: none; }
+  .reel__intro p { display: none; }
+  .reel__track { margin-top: 1.5rem; padding-left: var(--pad); gap: 1.1rem; }
+  .reel__card { width: 68vw; }
+  .reel__frame { aspect-ratio: 4 / 4.2; }
+}
+
+/* ---------- career: a path that draws itself ---------- */
+.night { background: var(--night); color: var(--on-night); }
+.route-stage { position: relative; height: 420svh; }
+.route { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; padding: clamp(88px, 12svh, 120px) var(--pad) clamp(28px, 6svh, 56px); }
+.route__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; }
+.route__head h2 { margin-top: 14px; }
+.counter { text-align: right; }
+.counter b { display: block; min-width: 2.1em; font-size: clamp(48px, 6vw, 88px); font-weight: 500; letter-spacing: -0.05em; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.counter span { color: var(--on-night-dim); }
+.route__svg { min-width: 0; min-height: 0; overflow: hidden; display: flex; align-items: center; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
+.route svg { width: 100%; height: 100%; max-height: 100%; overflow: visible; flex: none; }
+.route svg text { font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; fill: var(--on-night-dim); text-transform: uppercase; }
+.route svg .node { fill: var(--night); stroke: var(--on-night-dim); stroke-width: 1.5; transition: fill 300ms var(--ease), stroke 300ms var(--ease); }
+.route svg .node.on { fill: var(--accent-soft); stroke: var(--accent-soft); }
+.route__foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: end; }
+.step h3 { margin: 10px 0 8px; font-size: clamp(22px, 2.2vw, 32px); font-weight: 500; letter-spacing: -0.03em; }
+.step p { margin: 0; color: var(--on-night-dim); max-width: 40em; }
+.step { transition: opacity 400ms var(--ease); }
+.steps { display: flex; gap: 6px; }
+.steps i { width: 28px; height: 3px; border-radius: 2px; background: var(--night-line); transition: background 300ms var(--ease); }
+.steps i.on { background: var(--accent-soft); }
+@media (max-width: 700px) {
+  .route svg { width: 175vw; height: auto; max-height: none; will-change: transform; }
+  .route { padding-top: 84px; }
+  .counter { display: flex; align-items: baseline; gap: 12px; }
+  .counter b { font-size: 40px; display: inline; }
+  .step h3 { font-size: 20px; }
+  .step p { font-size: 15px; }
+  .route__svg { padding: 0; margin: 0 calc(-1 * var(--pad)); }
+  .route__foot { grid-template-columns: 1fr; }
+  .counter { text-align: left; }
+}
+
+/* ---------- technologies ---------- */
+.head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 6vw; align-items: end; margin-bottom: clamp(44px, 6vw, 80px); }
+.head p { margin: 0; color: var(--ink-dim); max-width: 32em; }
+.night .head p { color: var(--on-night-dim); }
+@media (max-width: 860px) { .head { grid-template-columns: 1fr; } }
+.cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.card { grid-column: span 4; padding: 28px; background: var(--paper-2); border-radius: 28px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); }
+.card--wide { grid-column: span 8; }
+.card h3 { margin: 14px 0 14px; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.025em; }
+.card ul { list-style: none; margin: 0; padding: 0; color: var(--ink-dim); }
+.card li { padding: 4px 0; border-top: 1px solid var(--line); }
+.card li:first-child { border-top: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+.tags li { padding: 8px 12px; border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.04em; }
+.card--photo { padding: 0; overflow: hidden; position: relative; min-height: 280px; }
+.card--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card--photo figcaption { position: absolute; left: 20px; bottom: 18px; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.45); }
+@media (max-width: 960px) { .card, .card--wide { grid-column: span 6; } }
+@media (max-width: 620px) { .card, .card--wide { grid-column: span 12; } }
+
+/* ---------- publications ---------- */
+.pubs { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.pubs__side { position: sticky; top: 110px; }
+.pubs__side p { color: var(--ink-dim); max-width: 28em; }
+.pubs__side img { margin-top: 28px; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+.pubs__side figure { margin: 0; }
+.pubs__side figcaption { margin-top: 10px; color: var(--ink-dim); }
+.publist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.publist li { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.publist .yr { color: var(--accent); padding-top: 0.25em; }
+.publist .w { display: block; color: var(--ink-dim); font-size: 0.9rem; margin-top: 2px; }
+.js .publist.is-short li:nth-child(n + 8) { display: none; }
+.more { margin-top: 22px; }
+@media (max-width: 900px) { .pubs { grid-template-columns: 1fr; } .pubs__side { position: relative; top: 0; } }
+
+/* ---------- references ---------- */
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.quote { margin: 0; padding: clamp(28px, 3.4vw, 48px); border-radius: 28px; background: var(--paper-2); display: flex; flex-direction: column; gap: 28px; }
+.quote .mark { font-family: var(--serif); font-style: italic; font-size: 84px; line-height: 0.5; color: var(--accent); height: 30px; }
+.quote blockquote, .quote .sum { margin: 0; font-size: clamp(19px, 1.6vw, 24px); line-height: 1.38; letter-spacing: -0.02em; }
+.quote figcaption { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
+.quote figcaption b { display: block; font-weight: 600; }
+.quote figcaption span { color: var(--ink-dim); }
+@media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } }
+
+/* ---------- about ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(40px, 6vw, 96px); }
+.about p { color: var(--ink-dim); max-width: 36em; margin: 0 0 16px; }
+.about p.lede { color: var(--ink); font-size: clamp(22px, 2vw, 28px); line-height: 1.3; letter-spacing: -0.02em; }
+.achv { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; }
+.achv li { padding: 18px 20px; background: var(--paper-2); border-radius: 18px; }
+.achv b { font-weight: 600; }
+.cv { margin: 0; }
+.cv div { display: grid; grid-template-columns: minmax(0, 1fr); padding: 14px 0; border-bottom: 1px solid var(--line); }
+.cv div:first-child { border-top: 1px solid var(--line); }
+.cv dt { font-weight: 600; }
+.cv dd { margin: 2px 0 0; color: var(--ink-dim); }
+.cv-label { margin: 0 0 12px; color: var(--ink-dim); }
+.cv + .cv-label { margin-top: 36px; }
+@media (max-width: 900px) { .about { grid-template-columns: 1fr; } }
+
+/* ---------- contact ---------- */
+.contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); }
+.contact h2 { margin: 16px 0 28px; font-size: clamp(44px, 6vw, 88px); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; }
+.addr { font-style: normal; display: grid; gap: 18px; color: var(--on-night-dim); }
+.addr a { color: var(--on-night); text-decoration: none; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.addr a:hover { color: var(--accent-soft); }
+form { display: grid; gap: 14px; align-content: start; }
+label { display: grid; gap: 8px; color: var(--on-night-dim); font-size: 0.92rem; }
+input, textarea { width: 100%; padding: 15px 16px; background: var(--night-2); color: var(--on-night); border: 1px solid var(--night-line); border-radius: 10px; font: 400 1rem/1.4 var(--sans); transition: border-color 200ms var(--ease); }
+input:focus, textarea:focus { outline: none; border-color: var(--accent-soft); }
+textarea { min-height: 150px; resize: vertical; }
+form .btn { justify-self: start; margin-top: 4px; }
+.form-msg { min-height: 1.5em; margin: 0; color: var(--on-night-dim); }
+.place { margin: clamp(64px, 9vw, 120px) 0 0; }
+.place img { width: 100%; height: clamp(260px, 44svh, 520px); object-fit: cover; border-radius: 6px; }
+.place figcaption { margin-top: 12px; color: var(--on-night-dim); }
+@media (max-width: 860px) { .contact__grid { grid-template-columns: 1fr; } }
+
+footer { padding: 0 var(--pad) 28px; }
+.bigmark { overflow: hidden; padding-top: 28px; border-top: 1px solid var(--night-line); }
+.bigmark span { display: inline-block; white-space: nowrap; font-weight: 600; letter-spacing: -0.055em; line-height: 0.82; margin-right: 0.055em; }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; margin-top: 26px; font-size: 0.85rem; color: var(--on-night-dim); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--on-night); }
+
+/* reveals */
+.js [data-reveal] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .btn, .btn .arr, .step, .steps i, .route svg .node { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav" data-theme="top">
+  <a class="brand" href="#top" data-scroll>BO-Film <span class="serif">Consulting</span></a>
+  <ul>
+    <li><a href="#services" data-scroll>Services</a></li>
+    <li><a href="#career" data-scroll>Career</a></li>
+    <li><a href="#technologies" data-scroll>Technologies</a></li>
+    <li><a href="#publications" data-scroll>Publications</a></li>
+    <li><a href="#references" data-scroll>References</a></li>
+  </ul>
+  <a class="btn btn--accent" href="#contact" data-scroll>Contact <span class="arr">→</span></a>
+</header>
+
+<main id="top">
+
+<!-- The scroll moment: a framed film of a stretching line opens to fill the screen, then scrolling drives the camera down the line.
+     0.00–0.05  headline and framed chill roll hold
+     0.03–0.20  headline lifts away
+     0.05–0.30  the frame opens to full bleed on the chill roll
+     0.20–0.96  the scroll film plays: cast sheet, MD rolls, tenter, winder
+                beats: "Five times longer" at 4.0–6.4 s, "Nine times wider" at 7.0–9.4 s
+     0.86–0.98  three facts land on the finished roll -->
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="hero__pin">
+    <div class="hero__copy">
+      <span class="mono eyebrow">Dr.-Ing. Jürgen Breil · Film stretching technology</span>
+      <h1>35 years of <span class="serif">stretched</span> film, at your service.</h1>
+    </div>
+    <div class="hero__frame" aria-hidden="true"></div>
+    <div class="hero__media">
+      <canvas role="img" aria-label="A film stretching line, from the chill roll where the sheet is cast to the roll of finished, clear film"></canvas>
+    </div>
+    <div class="beat" aria-hidden="true"><span class="mono">Machine direction</span><b>Five times longer</b><p>Heated rolls, each a little faster than the last, stretch the cast sheet lengthwise.</p></div>
+    <div class="beat" aria-hidden="true"><span class="mono">Transverse direction</span><b>Nine times wider</b><p>In the tenter, clips pull the film sideways until it is thin and clear.</p></div>
+    <div class="chips" aria-hidden="true">
+      <div class="chip"><b>35+ years</b><span>in film stretching</span></div>
+      <div class="chip"><b>LISIM® · Evapore®</b><span>technologies brought to market</span></div>
+      <div class="chip"><b>Since 2018</b><span>independent, from Siegsdorf</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="statement-wrap">
+  <div class="wrap statement">
+    <span class="mono eyebrow" data-reveal>BO-Film Consulting</span>
+    <p class="big" data-reveal style="--i:1">Stretching a plastic film orients its molecules and lifts almost every property it has. <span class="dim">I help film producers, machine builders and material suppliers get the most out of that technology, from a new plant abroad to a new film type in the lab.</span></p>
+    <div class="ctas" data-reveal style="--i:2">
+      <a class="btn btn--accent" href="#contact" data-scroll>Book a discovery call <span class="arr">→</span></a>
+      <a class="btn btn--line" href="#services" data-scroll>See services</a>
+    </div>
+  </div>
+</section>
+
+<section class="reel-stage" id="services" aria-labelledby="svc-title">
+  <div class="reel">
+    <div class="reel__intro">
+      <span class="mono eyebrow">Services</span>
+      <h2 class="title" id="svc-title">Four ways to <span class="serif">work</span> together</h2>
+      <p>If your question isn't listed, a first discovery call settles whether I can help anyway.</p>
+      <p class="mono reel__count" aria-hidden="true"><span class="now">01</span> / 04 <span class="bar"><span></span></span></p>
+    </div>
+    <ol class="reel__track">
+      <li class="reel__card"><figure>
+        <div class="reel__frame"><img src="assets/img/factory-900.webp" alt="A bright production hall with machines and pipework" width="900" height="506" loading="lazy" decoding="async" style="object-position: 18% 50%"></div>
+        <figcaption><span class="mono eyebrow">01</span><h3>Consulting</h3><p>Setting up production abroad, finding the right business partners, or optimising the process you already run. Backed by an international network.</p></figcaption>
+      </figure></li>
+      <li class="reel__card"><figure>
+        <div class="reel__frame"><img src="assets/img/coach-900.webp" alt="Two engineers working closely on a complex industrial machine, in black and white" width="900" height="430" loading="lazy" decoding="async"></div>
+        <figcaption><span class="mono eyebrow">02</span><h3>Coaching</h3><p>In-house coaching for your staff and on-the-job training for production teams, covering the hard and the soft skills the job needs.</p></figcaption>
+      </figure></li>
+      <li class="reel__card"><figure>
+        <div class="reel__frame"><img src="assets/img/clean-900.webp" alt="Technicians in protective suits handling a sheet of clear film in a cleanroom" width="900" height="600" loading="lazy" decoding="async"></div>
+        <figcaption><span class="mono eyebrow">03</span><h3>R&amp;D support</h3><p>In-depth material expertise when your team is stuck: new film types, plus contacts to external laboratories and research centres.</p></figcaption>
+      </figure></li>
+      <li class="reel__card"><figure>
+        <div class="reel__frame"><img src="assets/img/lecture-900.webp" alt="An audience in a dark hall watching a speaker in front of a bright screen" width="900" height="600" loading="lazy" decoding="async"></div>
+        <figcaption><span class="mono eyebrow">04</span><h3>Lectures</h3><p>Talks on film stretching, production setup and machine engineering for your conference or in-house event.</p></figcaption>
+      </figure></li>
+    </ol>
+  </div>
+</section>
+
+<section class="route-stage night" id="career" aria-labelledby="career-title">
+  <div class="route">
+    <div class="route__head">
+      <div>
+        <span class="mono eyebrow">Career</span>
+        <h2 class="title" id="career-title">From Aachen to <span class="serif">Siegsdorf</span></h2>
+      </div>
+      <p class="counter" aria-hidden="true"><b data-years>0</b><span class="mono">years in film stretching</span></p>
+    </div>
+
+    <div class="route__svg">
+    <svg viewBox="0 0 1200 420" role="img" aria-label="Career path in five stages, from RWTH Aachen to BO-Film Consulting.">
+      <g fill="none" stroke="#fff" stroke-opacity="0.12" stroke-width="1.5" stroke-dasharray="3 7">
+        <path d="M40 330 C 140 330, 180 150, 280 150 S 440 300, 520 300 S 680 90, 760 90 S 900 260, 980 260 S 1100 140, 1160 140" />
+      </g>
+      <g class="legs" fill="none" stroke-width="2.5" stroke-linecap="round" stroke="#8fa6ff">
+        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M40 330 C 140 330, 180 150, 280 150" />
+        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M280 150 C 380 150, 440 300, 520 300" />
+        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M520 300 C 600 300, 680 90, 760 90" />
+        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M760 90 C 840 90, 900 260, 980 260" />
+        <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M980 260 C 1060 260, 1100 140, 1160 140" />
+      </g>
+      <g class="nodes">
+        <circle class="node" cx="280" cy="150" r="6" /><text x="280" y="124" text-anchor="middle">RWTH Aachen</text>
+        <circle class="node" cx="520" cy="300" r="6" /><text x="520" y="336" text-anchor="middle">Kraus-Maffei</text>
+        <circle class="node" cx="760" cy="90" r="6" /><text x="760" y="64" text-anchor="middle">Brückner · LISIM®</text>
+        <circle class="node" cx="980" cy="260" r="6" /><text x="980" y="296" text-anchor="middle">Brückner · BSF</text>
+        <circle class="node" cx="1160" cy="140" r="6" /><text x="1160" y="114" text-anchor="end">BO-Film · 2018</text>
+      </g>
+      <g class="rider" transform="translate(40 330)"><circle r="13" fill="#8fa6ff" opacity="0.22" /><circle r="5" fill="#fff" /></g>
+    </svg>
+    </div>
+
+    <div class="route__foot">
+      <div class="step" aria-live="polite">
+        <span class="mono eyebrow" data-step-k>Stage 1 of 5</span>
+        <h3 data-step-t>RWTH Aachen</h3>
+        <p data-step-b>Dipl.-Ing. in electrical engineering, then a doctorate (Dr.-Ing.) in mechanical engineering at the IKV, the Institute for Plastics Processing.</p>
+      </div>
+      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="technologies">
+  <div class="wrap">
+    <div class="head">
+      <div data-reveal>
+        <span class="mono eyebrow">Technologies</span>
+        <h2 class="title">Where I can <span class="serif">support</span> you</h2>
+      </div>
+      <p data-reveal style="--i:1">Biaxial and monoaxial stretching, across packaging, technical and battery separator films.</p>
+    </div>
+    <div class="cards">
+      <div class="card card--wide" data-reveal>
+        <span class="mono eyebrow">Film stretching</span>
+        <h3>Biaxial and monoaxial</h3>
+        <ul class="tags"><li>BOPP</li><li>BOPET</li><li>BOPA</li><li>BOPS</li><li>BOPE</li><li>BOPLA</li></ul>
+        <ul class="tags" style="margin:0"><li>MOPP</li><li>MOPET-G</li><li>MOPS</li></ul>
+      </div>
+      <div class="card" data-reveal style="--i:1">
+        <span class="mono eyebrow">Battery separators</span>
+        <h3>Battery separator films</h3>
+        <ul><li>PP / PE</li><li>Dry and wet process</li><li>Evapore® technology</li></ul>
+      </div>
+      <div class="card" data-reveal>
+        <span class="mono eyebrow">Technical</span>
+        <h3>Technical films</h3>
+        <ul><li>Solar backsheets</li><li>Capacitor films</li><li>Flat panel displays</li><li>Substrates for organic electronics</li></ul>
+      </div>
+      <div class="card" data-reveal style="--i:1">
+        <span class="mono eyebrow">Packaging</span>
+        <h3>Packaging films</h3>
+        <ul><li>Label films</li><li>Multilayer barrier films</li><li>Cavitated and metallized films</li><li>Synthetic paper</li><li>Films for pouches</li></ul>
+      </div>
+      <figure class="card card--photo" style="margin:0; --i:2" data-reveal>
+        <img src="assets/img/film-900.webp" srcset="assets/img/film-900.webp 900w, assets/img/film-1800.webp 1800w" sizes="(max-width: 960px) 100vw, 33vw" alt="Close-up of crinkled clear plastic film in cool light" loading="lazy" width="900" height="1350">
+        <figcaption class="mono">Clear film, close up</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="background: var(--paper-2)">
+  <div class="wrap">
+    <div class="head">
+      <div data-reveal>
+        <span class="mono eyebrow">About me</span>
+        <h2 class="title">Dr.-Ing. Jürgen <span class="serif">Breil</span></h2>
+      </div>
+      <p data-reveal style="--i:1">Founder and managing director of BO-Film Consulting.</p>
+    </div>
+    <div class="about">
+      <div data-reveal>
+        <p class="lede">I led New Technology and R&amp;D at Brückner Maschinenbau, a pioneer and the global market leader in film stretching technology.</p>
+        <p>Since 2018 I have provided consulting, coaching and R&amp;D support through my own boutique consultancy, bringing more than 35 years of experience to my clients' projects.</p>
+        <ul class="achv">
+          <li><b>LISIM®</b> · development and market introduction of the simultaneous stretching technology</li>
+          <li><b>Battery separator film</b> · development of process and machinery</li>
+          <li><b>Evapore®</b> · market introduction of new BSF technologies</li>
+        </ul>
+      </div>
+      <div data-reveal style="--i:1">
+        <p class="mono cv-label">Professional career</p>
+        <dl class="cv">
+          <div><dt>Founder &amp; Managing Director</dt><dd>BO-Film Consulting</dd></div>
+          <div><dt>Divisional Head of New Technologies</dt><dd>Brückner Maschinenbau GmbH</dd></div>
+          <div><dt>Divisional Head of R&amp;D &amp; Process</dt><dd>Brückner Maschinenbau GmbH</dd></div>
+          <div><dt>Department Leader Automation</dt><dd>Kraus-Maffei Kunststofftechnik</dd></div>
+        </dl>
+        <p class="mono cv-label">Studies</p>
+        <dl class="cv">
+          <div><dt>Dr.-Ing. Mechanical Engineering</dt><dd>RWTH Aachen, IKV (Institute for Plastics Processing)</dd></div>
+          <div><dt>Dipl.-Ing. Electrical Engineering</dt><dd>RWTH Aachen, Faculty of Electrical Engineering</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <div class="pubs">
+      <div class="pubs__side" data-reveal>
+        <span class="mono eyebrow">Publications &amp; talks</span>
+        <h2 class="title">26 publications since <span class="serif">1997</span></h2>
+        <p>Book chapters for Hanser, Elsevier and Woodhead, the VDMA battery roadmap, and talks at film conferences in Europe, Asia and the USA.</p>
+        <figure>
+          <img src="assets/img/lecture-900.webp" alt="An audience in a dark hall watching a speaker in front of a bright screen" loading="lazy" width="900" height="600">
+          <figcaption class="mono">Available as a speaker for your event</figcaption>
+        </figure>
+      </div>
+      <div>
+        <ol class="publist is-short" id="publist">
+          <li><span class="mono yr">2023</span><span>Roadmap Battery Production Equipment 2030, chapter Battery Separators<span class="w">with K. Zimmermann, T. Knoche · VDMA</span></span></li>
+          <li><span class="mono yr">2019</span><span>New Packaging Film Development, New Technical Film Development, Sustainability, Recycling<span class="w">Osaka BO Conference</span></span></li>
+          <li><span class="mono yr">2019</span><span>New Technical Film Types<span class="w">Asia Pacific Speciality Film Seminar, Jakarta</span></span></li>
+          <li><span class="mono yr">2018</span><span>Production Methods and Properties of Battery Separator Films<span class="w">Graz Battery Days</span></span></li>
+          <li><span class="mono yr">2018</span><span>Solutions for High Functional Films provided from Machine Supplier<span class="w">PfChina High Functional Film Industry Innovation Summit, Shanghai</span></span></li>
+          <li><span class="mono yr">2015</span><span>Kosteneffiziente Produktion von Separatoren für Li-Ionen-Batterien<span class="w">Dresden Battery Days</span></span></li>
+          <li><span class="mono yr">2015</span><span>Zukünftige Herausforderungen für technische und Verpackungsfolien<span class="w">IKV-Folientagung</span></span></li>
+          <li><span class="mono yr">2014</span><span>Biaxial Oriented Film Technology<span class="w">in Film Processing Advances, ed. T. Kanai &amp; G. Campbell · Hanser</span></span></li>
+          <li><span class="mono yr">2012</span><span>Folien-Recktechnologie<span class="w">in Handbuch der Fertigungstechnik, Urformen · Carl Hanser</span></span></li>
+          <li><span class="mono yr">2012</span><span>Biaxially Oriented Films for Packaging Applications<span class="w">in Plastic Films in Food Packaging · Elsevier</span></span></li>
+          <li><span class="mono yr">2011</span><span>Improvement of Carbon Footprint of Biaxial Oriented Films<span class="w">with M. Wolf, Binder · ICE Conference, Munich</span></span></li>
+          <li><span class="mono yr">2011</span><span>Future trends for biaxially oriented films and orienting lines<span class="w">in Biaxial Stretching of Film, ed. M. DeMeuse · Woodhead</span></span></li>
+          <li><span class="mono yr">2010</span><span>Oriented Film Technology<span class="w">in Multilayer Oriented Films, ed. J. R. Wagner · Elsevier</span></span></li>
+          <li><span class="mono yr">2008</span><span>Development of new BOPP Barrier Films by Coextrusion and Simultaneous Biaxial Orientation<span class="w">with M. Wolf, R. Lund · TAPPI Conference, Portsmouth, USA</span></span></li>
+          <li><span class="mono yr">2007</span><span>New BOPP Barrier Films by Coextrusion and Biaxial Orientation<span class="w">with M. Wolf, R. Lund · Innoform Coaching, Osnabrück</span></span></li>
+          <li><span class="mono yr">2007</span><span>Development of new BOPP Barrier Films by Coextrusion and Simultaneous Biaxial Orientation<span class="w">with M. Wolf, R. Lund · VDI-Fachtagung Extrusion, Neu-Ulm</span></span></li>
+          <li><span class="mono yr">2006</span><span>Synthetic Papers based on Biaxially Oriented Films<span class="w">with M. Wolf, J. Sänze · University of Leoben, Austria</span></span></li>
+          <li><span class="mono yr">2006</span><span>Biaxially Oriented BOPP Barrier Films with thin EVOH layers<span class="w">with M. Wolf, R. Lund · EMA Meeting, London</span></span></li>
+          <li><span class="mono yr">2004</span><span>Density Reduced Films by the Formation of Vacuoles during Simultaneous and Sequential Stretching<span class="w">with M. Wolf · Cellular Metals and Polymers, Fürth</span></span></li>
+          <li><span class="mono yr">2002</span><span>Added Value Speciality Films, Produced with Sequential and Simultaneous Stretching Lines<span class="w">Special Plastics Film, 18th Annual World Congress, Zürich</span></span></li>
+          <li><span class="mono yr">2001</span><span>New Developments for Biaxially Stretched Polyolefin Films with Linear Motor Driven Simultaneous Stretching Technology<span class="w">Antec</span></span></li>
+          <li><span class="mono yr">1999</span><span>New High-Grade S-BOPP and S-BOPET Film Types Produced with the Linear Motor Stretching Technology<span class="w">Specialty Plastic Films, 15th Annual World Congress, Zürich</span></span></li>
+          <li><span class="mono yr">1999</span><span>S-BOPP Film Enhancement by Linear Motor Simultaneous Stretching Technology<span class="w">Polymers, Laminating &amp; Coatings Conference</span></span></li>
+          <li><span class="mono yr">1998</span><span>S-BOPP Film Enhancement by LISIM® Technology<span class="w">Specialty Plastics Films, 14th Annual World Congress, Düsseldorf</span></span></li>
+          <li><span class="mono yr">1998</span><span>Synchronous Linear Drives for Many Secondaries with Open Loop Control<span class="w">with G. Oedl, B. Sieber · LDIA '98, Tokyo</span></span></li>
+          <li><span class="mono yr">1997</span><span>LISIM® Linear Motor Simultaneous Stretching Technology<span class="w">CMM International Conference, Chicago</span></span></li>
+        </ol>
+        <button class="btn btn--line more" type="button" aria-controls="publist" aria-expanded="false" hidden>Show all 26 <span class="arr">↓</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="references" style="background: var(--paper-2)">
+  <div class="wrap">
+    <div class="head">
+      <div data-reveal>
+        <span class="mono eyebrow">References</span>
+        <h2 class="title">What clients <span class="serif">say</span></h2>
+      </div>
+    </div>
+    <div class="quotes">
+      <figure class="quote" style="background: var(--paper)" data-reveal>
+        <span class="mark" aria-hidden="true">“</span>
+        <blockquote>The expansion of our product range with ceramic coating materials for Li-Ion battery separator films has benefited greatly from the cooperation with BO-Film Consulting. In particular, the flexibility, reliability and the access to the industry network were very helpful for the project.</blockquote>
+        <figcaption><b>Huber-Martinswerk</b><span class="mono">Ceramic coatings for battery separator films</span></figcaption>
+      </figure>
+      <figure class="quote" style="background: var(--paper); --i:1" data-reveal>
+        <span class="mono eyebrow">Summary of the reference</span>
+        <p class="sum">A leading battery separator film manufacturer, preparing a new production site in Sweden, was supported efficiently in the early phase with site selection and with building customer and business relations in the automotive industry. The cooperation is highly recommended.</p>
+        <figcaption><b>Senior</b><span class="mono">Production of battery separator film in Europe</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="contact">
+  <div class="wrap" style="padding-bottom: clamp(56px, 7vw, 96px)">
+    <div class="contact__grid">
+      <div data-reveal>
+        <span class="mono eyebrow">Contact</span>
+        <h2>Let's arrange a <span class="serif">meeting</span>.</h2>
+        <address class="addr">
+          <span>BO-Film Consulting · Dr.-Ing. Jürgen Breil<br>Reuten 19, 83313 Siegsdorf, Germany</span>
+          <span><span class="mono">Phone</span><br><a href="tel:+498662669737">+49 8662 669737</a></span>
+          <span><span class="mono">Mobile</span><br><a href="tel:+491718691799">+49 171 8691799</a></span>
+          <span class="mono" data-clock>Siegsdorf</span>
+        </address>
+      </div>
+      <form id="contact-form" data-reveal style="--i:1" novalidate>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="btn btn--accent" type="submit">Send message <span class="arr">→</span></button>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </div>
+    <figure class="place" data-reveal>
+      <img src="assets/img/chiemgau-1800.webp" srcset="assets/img/chiemgau-900.webp 900w, assets/img/chiemgau-1800.webp 1800w" sizes="100vw" alt="A green mountain valley under low cloud in the Chiemgau Alps" loading="lazy" width="1800" height="830">
+      <figcaption class="mono">Based in Siegsdorf, Chiemgau · working worldwide</figcaption>
+    </figure>
+  </div>
+  <footer>
+    <div class="bigmark" aria-hidden="true"><span data-fit>BO-Film Consulting</span></div>
+    <div class="foot">
+      <span>© BO-Film Consulting · Dr.-Ing. Jürgen Breil</span>
+      <nav aria-label="Legal">
+        <a href="#impressum">Imprint</a>
+        <a href="#privacy">Privacy policy</a>
+        <span>Photos: Unsplash (Unsplash License)</span>
+      </nav>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script src="assets/js/lenis.min.js"></script>
+<script>
+(() => {
+  // The address the contact form writes to. Empty: the form asks people to call instead.
+  const CONTACT_EMAIL = '';
+
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const range = (v, a, b) => clamp((v - a) / (b - a));
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const easeOut = (t) => 1 - (1 - t) ** 3;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // One loop for the whole page.
+  const subs = new Set();
+  let lenis = null;
+  if (!reduced && window.Lenis) lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 });
+  const loop = (t) => { lenis && lenis.raf(t); subs.forEach((fn) => fn(t)); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+  const pinProgress = (el) => { const r = el.getBoundingClientRect(); const vh = innerHeight; return { p: clamp(-r.top / Math.max(1, r.height - vh)), r, vh }; };
+  const drive = (el, render) => {
+    let last = -1;
+    subs.add(() => {
+      const { p, r, vh } = pinProgress(el);
+      if (r.bottom < 0 || r.top > vh) return;
+      if (Math.abs(p - last) < 0.00005 && !el._dirty) return;
+      el._dirty = false; last = p; render(p);
+    });
+  };
+
+  document.querySelectorAll('[data-scroll]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    const target = id === '#top' ? 0 : document.querySelector(id);
+    if (target == null) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(target, { duration: 1.6 });
+    else if (target === 0) scrollTo({ top: 0 }); else target.scrollIntoView();
+  }));
+
+  // ---------- hero: the frame opens ----------
+  const hero = document.getElementById('hero');
+  const frame = hero.querySelector('.hero__frame');
+  const media = hero.querySelector('.hero__media');
+  const himg = media.querySelector('canvas');
+  const beats = [...hero.querySelectorAll('.beat')];
+  // The scroll film: 279 frames, a landscape set and a portrait set for phones.
+  const FRAMES = 279, FPS = 24;
+  const ctx = himg.getContext('2d');
+  let set = null, imgs = [], cur = -1, want = 0;
+  const pickSet = () => (innerWidth / innerHeight < 0.9 ? 'm' : 'd');
+  const frameUrl = (s, i) => `assets/frames/${s}/f${String(i + 1).padStart(3, '0')}.webp`;
+  const sizeCanvas = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    himg.width = Math.round(innerWidth * dpr); himg.height = Math.round(innerHeight * dpr);
+    cur = -1;
+  };
+  const nearest = (i) => { for (let d = 0; d < FRAMES; d++) { if (imgs[i - d]) return i - d; if (imgs[i + d]) return i + d; } return -1; };
+  const paint = () => {
+    const j = nearest(want);
+    if (j < 0 || j === cur) return;
+    cur = j;
+    const img = imgs[j], cw = himg.width, ch = himg.height;
+    const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+    const w = img.naturalWidth * s, h = img.naturalHeight * s;
+    ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+  };
+  const load = (s) => {
+    set = s; imgs = new Array(FRAMES); cur = -1;
+    const order = [], seen = new Set();
+    const push = (i) => { if (i >= 0 && i < FRAMES && !seen.has(i)) { seen.add(i); order.push(i); } };
+    push(0); push(FRAMES - 1);
+    for (let st = 32; st >= 1; st /= 2) for (let i = 0; i < FRAMES; i += st) push(i);
+    const work = async () => {
+      while (order.length && set === s) {
+        const i = order.shift();
+        const img = new Image(); img.decoding = 'async'; img.src = frameUrl(s, i);
+        try { await img.decode(); } catch { continue; }
+        if (set === s) { imgs[i] = img; if (Math.abs(i - want) < 40) { cur = -2; paint(); } }
+      }
+    };
+    for (let k = 0; k < 6; k++) work();
+  };
+  sizeCanvas(); load(pickSet());
+  addEventListener('resize', () => { sizeCanvas(); if (pickSet() !== set) load(pickSet()); paint(); });
+  subs.add(paint);
+  const copy = hero.querySelector('.hero__copy');
+  const chips = [...hero.querySelectorAll('.chip')];
+  let F = null;
+  const measure = () => {
+    const pr = hero.querySelector('.hero__pin').getBoundingClientRect();
+    const fr = frame.getBoundingClientRect();
+    F = { t: fr.top - pr.top, l: fr.left - pr.left, r: pr.right - fr.right, b: pr.bottom - fr.bottom, shift: (fr.top + fr.height / 2) - (pr.top + pr.height / 2), s0: fr.width / pr.width };
+    hero._dirty = true;
+  };
+  measure();
+  drive(hero, (p) => {
+    const t = smooth(range(p, 0.05, 0.3));
+    const k = 1 - t;
+    media.style.clipPath = `inset(${(F.t * k).toFixed(1)}px ${(F.r * k).toFixed(1)}px ${(F.b * k).toFixed(1)}px ${(F.l * k).toFixed(1)}px round ${(28 * k).toFixed(1)}px)`;
+    // in the frame the whole picture is shrunk to the frame's width, then grows to full bleed
+    himg.style.transform = `translate3d(0, ${(F.shift * k).toFixed(1)}px, 0) scale(${lerp(F.s0 * 1.04, 1, t).toFixed(4)})`;
+    // the film plays from 0.2 to 0.96; sec is its clock in seconds
+    const sec = range(p, 0.2, 0.96) * (FRAMES - 1) / FPS;
+    want = Math.round(sec * FPS);
+    beats.forEach((b, i) => {
+      const [a0, a1] = i === 0 ? [4.0, 6.4] : [7.0, 9.4];
+      const a = smooth(range(sec, a0, a0 + 0.5)) * (1 - smooth(range(sec, a1 - 0.5, a1)));
+      b.style.opacity = a.toFixed(3);
+      b.style.transform = `translate3d(0, ${((1 - a) * 20).toFixed(1)}px, 0)`;
+    });
+    const out = easeOut(range(p, 0.03, 0.2));
+    copy.style.opacity = (1 - out).toFixed(3);
+    copy.style.transform = `translate3d(0, ${(-out * 12).toFixed(2)}svh, 0)`;
+    chips.forEach((c, i) => {
+      const a = easeOut(range(p, 0.86 + i * 0.03, 0.92 + i * 0.03));
+      c.style.opacity = a.toFixed(3);
+      c.style.transform = `translate3d(0, ${((1 - a) * 24).toFixed(1)}px, 0)`;
+    });
+  });
+
+  // ---------- services reel ----------
+  const reelStage = document.getElementById('services');
+  const track = reelStage.querySelector('.reel__track');
+  const cards = [...reelStage.querySelectorAll('.reel__card')];
+  const cimgs = cards.map((c) => c.querySelector('img'));
+  const bar = reelStage.querySelector('.bar > span');
+  const now = reelStage.querySelector('.now');
+  drive(reelStage, (p) => {
+    const vw = innerWidth;
+    const FOCUS = vw < 768 ? 0.5 : 0.62;
+    const k = range(p, 0.04, 0.96);
+    const travel = Math.max(0, track.offsetLeft + track.scrollWidth - vw * 0.94);
+    track.style.transform = `translate3d(${(-k * travel).toFixed(1)}px, 0, 0)`;
+    const rects = cards.map((c) => c.getBoundingClientRect());
+    let nearest = 0, best = Infinity;
+    rects.forEach((r, i) => {
+      const off = (r.left + r.width / 2 - vw * FOCUS) / vw;
+      const a = clamp(Math.abs(off) * 1.6);
+      cards[i].style.opacity = (1 - a * 0.55).toFixed(3);
+      cards[i].style.transform = `scale(${(1 - a * 0.07).toFixed(4)})`;
+      if (!reduced) cimgs[i].style.transform = `translate3d(${(off * -60).toFixed(1)}px, 0, 0) scale(1.15)`;
+      if (Math.abs(off) < best) { best = Math.abs(off); nearest = i; }
+    });
+    bar.style.transform = `scaleX(${k.toFixed(4)})`;
+    now.textContent = String(nearest + 1).padStart(2, '0');
+  });
+
+  // ---------- career route ----------
+  const STEPS = [
+    { t: 'RWTH Aachen', b: 'Dipl.-Ing. in electrical engineering, then a doctorate (Dr.-Ing.) in mechanical engineering at the IKV, the Institute for Plastics Processing.' },
+    { t: 'Kraus-Maffei Kunststofftechnik', b: 'Department Leader Automation at the plastics machinery maker.' },
+    { t: 'Brückner Maschinenbau · R&D & Process', b: 'Divisional Head of R&D & Process. Development and market introduction of LISIM® linear motor simultaneous stretching, first presented in Chicago in 1997.' },
+    { t: 'Brückner Maschinenbau · New Technologies', b: 'Divisional Head of New Technologies. Process and machinery for battery separator film, and the market introduction of Evapore®.' },
+    { t: 'BO-Film Consulting, since 2018', b: 'Consulting, coaching, R&D support and lectures for film producers, machine builders and material suppliers, from Siegsdorf in the Chiemgau.' },
+  ];
+  const route = document.getElementById('career');
+  const legs = [...route.querySelectorAll('.legs path')];
+  const lens = legs.map((l) => l.getTotalLength());
+  const rider = route.querySelector('.rider');
+  const svg = route.querySelector('svg');
+  const nodes = [...route.querySelectorAll('.node')];
+  const bars = [...route.querySelectorAll('.steps i')];
+  const years = route.querySelector('[data-years]');
+  const sk = route.querySelector('[data-step-k]'), st = route.querySelector('[data-step-t]'), sb = route.querySelector('[data-step-b]');
+  let current = 0;
+  // The caption changes length from stage to stage. Reserve room for the longest one,
+  // so the drawing above it never grows or shrinks while you scroll.
+  const stepBox = sk.closest('.step');
+  const lockStep = () => {
+    stepBox.style.minHeight = '';
+    let max = 0;
+    STEPS.forEach((x, i) => {
+      sk.textContent = `Stage ${i + 1} of 5`; st.textContent = x.t; sb.textContent = x.b;
+      max = Math.max(max, stepBox.offsetHeight);
+    });
+    sk.textContent = `Stage ${current + 1} of 5`; st.textContent = STEPS[current].t; sb.textContent = STEPS[current].b;
+    stepBox.style.minHeight = `${max}px`;
+    route._dirty = true;
+  };
+  lockStep();
+  if (document.fonts) document.fonts.ready.then(lockStep);
+  addEventListener('resize', lockStep);
+  drive(route, (p) => {
+    const u = range(p, 0.06, 0.92) * legs.length;
+    const active = clamp(Math.floor(u), 0, legs.length - 1);
+    legs.forEach((path, i) => {
+      const k = easeOut(clamp(u - i));
+      path.style.strokeDashoffset = String(1 - k);
+      if (i === active) {
+        const pt = path.getPointAtLength(lens[i] * k);
+        rider.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+        if (innerWidth < 700) {
+          const w = svg.getBoundingClientRect().width, vw = innerWidth;
+          const x = clamp((pt.x / 1200) * w - vw * 0.5, 0, w - vw);
+          svg.style.transform = `translate3d(${(-x).toFixed(1)}px, 0, 0)`;
+        } else svg.style.transform = '';
+      }
+      nodes[i].classList.toggle('on', u - i >= 0.98);
+    });
+    const y = Math.round(easeOut(range(u, 1, 5)) * 35);
+    years.textContent = u >= 4.98 ? '35+' : String(y);
+    const step = clamp(Math.floor(u - 0.0001), 0, STEPS.length - 1);
+    if (step !== current) {
+      current = step;
+      sk.textContent = `Stage ${step + 1} of 5`;
+      st.textContent = STEPS[step].t;
+      sb.textContent = STEPS[step].b;
+      bars.forEach((b, i) => b.classList.toggle('on', i <= step));
+    }
+  });
+
+  // ---------- nav theme ----------
+  const nav = document.querySelector('.nav');
+  const zones = [...document.querySelectorAll('main > section')];
+  let theme = 'top';
+  subs.add(() => {
+    let t = 'paper';
+    const hr = hero.getBoundingClientRect();
+    if (scrollY < 40) t = 'top';
+    else if (hr.bottom > 34 && pinProgress(hero).p > 0.2) t = 'night';
+    else for (const z of zones) { const r = z.getBoundingClientRect(); if (r.top <= 34 && r.bottom > 34) { t = z.classList.contains('night') ? 'night' : 'paper'; break; } }
+    if (t !== theme) { theme = t; nav.dataset.theme = t; }
+  });
+
+  // ---------- reveals ----------
+  const reveal = (el) => el.classList.add('is-in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+  } else document.querySelectorAll('[data-reveal]').forEach(reveal);
+  setTimeout(() => document.querySelectorAll('[data-reveal]').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) reveal(el); }), 2000);
+
+  // ---------- publications ----------
+  const list = document.getElementById('publist'), more = document.querySelector('.more');
+  more.hidden = false;
+  more.addEventListener('click', () => {
+    const open = list.classList.toggle('is-short') === false;
+    more.setAttribute('aria-expanded', String(open));
+    more.innerHTML = open ? 'Show fewer <span class="arr">↑</span>' : 'Show all 26 <span class="arr">↓</span>';
+    lenis && lenis.resize();
+  });
+
+  // ---------- clock ----------
+  const clock = document.querySelector('[data-clock]');
+  const tick = () => { clock.textContent = `Local time in Siegsdorf · ${new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' })}`; };
+  tick(); setInterval(tick, 30000);
+
+  // ---------- fitted wordmark ----------
+  const mark = document.querySelector('[data-fit]');
+  const fit = () => { mark.style.fontSize = '100px'; mark.style.fontSize = `${(100 * mark.parentElement.clientWidth) / mark.offsetWidth * 0.985}px`; };
+  fit(); document.fonts && document.fonts.ready.then(() => { fit(); measure(); });
+  new ResizeObserver(fit).observe(mark.parentElement);
+  addEventListener('resize', () => { measure(); reelStage._dirty = true; route._dirty = true; });
+
+  // ---------- contact form (front end only) ----------
+  const form = document.getElementById('contact-form'), msg = form.querySelector('.form-msg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    if (!d.get('name') || !d.get('message') || !form.email.value || !form.email.checkValidity()) { msg.textContent = 'Please fill in your name, a valid email and a message.'; return; }
+    if (!CONTACT_EMAIL) { msg.textContent = 'The form is not connected yet. Please call +49 8662 669737.'; return; }
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Enquiry from ' + d.get('name'))}&body=${encodeURIComponent(d.get('message') + '\n\n' + d.get('name') + ' · ' + d.get('email'))}`;
+    msg.textContent = 'Your mail program should open with the message ready to send.';
+  });
+})();
+</script>
+</body>
+</html>
