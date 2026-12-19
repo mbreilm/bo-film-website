@@ -74,7 +74,7 @@ h2.title { margin: 16px 0 0; font-size: clamp(38px, 5vw, 64px); font-weight: 500
 @media (max-width: 900px) { .nav ul { display: none; } }
 
 /* ---------- hero: the frame opens ---------- */
-.hero { position: relative; height: 560svh; }
+.hero { position: relative; height: 440svh; }
 .hero__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .hero__copy { position: absolute; left: 0; right: 0; top: clamp(92px, 15svh, 150px); padding: 0 var(--pad); text-align: center; z-index: 2; }
 .hero__copy h1 { margin: 18px auto 0; max-width: 15em; font-size: clamp(40px, 6.4vw, 96px); font-weight: 500; line-height: 0.98; letter-spacing: -0.04em; }
@@ -280,11 +280,11 @@ footer { padding: 0 var(--pad) 28px; }
 <main id="top">
 
 <!-- The scroll moment: a framed film of a stretching line opens to fill the screen, then scrolling drives the camera down the line.
-     0.00–0.05  headline and framed chill roll hold
+     0.00–0.05  headline and framed MD rolls hold
      0.03–0.20  headline lifts away
-     0.05–0.30  the frame opens to full bleed on the chill roll
-     0.20–0.96  the scroll film plays: cast sheet, MD rolls, tenter, winder
-                beats: "Five times longer" at 4.0–6.4 s, "Nine times wider" at 7.0–9.4 s
+     0.05–0.30  the frame opens to full bleed on the MD rolls
+     0.20–0.96  the scroll film plays: MD rolls, tenter, winder
+                beats: "Five times longer" at 0.6–2.8 s, "Nine times wider" at 3.8–5.8 s
      0.86–0.98  three facts land on the finished roll -->
 <section class="hero" id="hero" aria-label="Introduction">
   <div class="hero__pin">
@@ -294,7 +294,7 @@ footer { padding: 0 var(--pad) 28px; }
     </div>
     <div class="hero__frame" aria-hidden="true"></div>
     <div class="hero__media">
-      <canvas role="img" aria-label="A film stretching line, from the chill roll where the sheet is cast to the roll of finished, clear film"></canvas>
+      <canvas role="img" aria-label="A film stretching line, from the heated rolls that stretch the sheet lengthwise to the roll of finished, clear film"></canvas>
     </div>
     <div class="beat" aria-hidden="true"><span class="mono">Machine direction</span><b>Five times longer</b><p>Heated rolls, each a little faster than the last, stretch the cast sheet lengthwise.</p></div>
     <div class="beat" aria-hidden="true"><span class="mono">Transverse direction</span><b>Nine times wider</b><p>In the tenter, clips pull the film sideways until it is thin and clear.</p></div>
@@ -622,8 +622,8 @@ footer { padding: 0 var(--pad) 28px; }
   const media = hero.querySelector('.hero__media');
   const himg = media.querySelector('canvas');
   const beats = [...hero.querySelectorAll('.beat')];
-  // The scroll film: 279 frames, a landscape set and a portrait set for phones.
-  const FRAMES = 279, FPS = 24;
+  // The scroll film: 182 frames, a landscape set and a portrait set for phones.
+  const FRAMES = 182, FPS = 24;
   const ctx = himg.getContext('2d');
   let set = null, imgs = [], cur = -1, want = 0;
   const pickSet = () => (innerWidth / innerHeight < 0.9 ? 'm' : 'd');
@@ -682,7 +682,7 @@ footer { padding: 0 var(--pad) 28px; }
     const sec = range(p, 0.2, 0.96) * (FRAMES - 1) / FPS;
     want = Math.round(sec * FPS);
     beats.forEach((b, i) => {
-      const [a0, a1] = i === 0 ? [4.0, 6.4] : [7.0, 9.4];
+      const [a0, a1] = i === 0 ? [0.6, 2.8] : [3.8, 5.8];
       const a = smooth(range(sec, a0, a0 + 0.5)) * (1 - smooth(range(sec, a1 - 0.5, a1)));
       b.style.opacity = a.toFixed(3);
       b.style.transform = `translate3d(0, ${((1 - a) * 20).toFixed(1)}px, 0)`;
